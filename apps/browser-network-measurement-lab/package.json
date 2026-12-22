@@ -1,0 +1,45 @@
+{
+  "name": "browser-network-measurement-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "浏览器网络测速与质量检测实验平台：统一接入主动测速、被动观测、浏览器原生 API 与第三方测速引擎，支持对比实验、时间序列分析、本地持久化与报告导出。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"pnpm dev:server\" \"pnpm dev:web\"",
+    "dev:web": "vite",
+    "dev:server": "tsx watch server/src/index.ts",
+    "server": "tsx server/src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p server/tsconfig.json",
+    "build": "pnpm typecheck && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@cloudflare/speedtest": "^1.17.0",
+    "cors": "^2.8.5",
+    "echarts": "^6.1.0",
+    "express": "^5.3.0",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.5"
+  }
+}
